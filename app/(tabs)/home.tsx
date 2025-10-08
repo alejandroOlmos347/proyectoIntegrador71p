@@ -1,5 +1,6 @@
-import { View, Text, StyleSheet } from 'react-native';
-
+import { useState } from 'react';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 export default function Home() {
   return (
     <View style={styles.container}>

@@ -1,8 +1,11 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, useColorScheme } from 'react-native';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
+import { Colors } from '../constants/Colors';
 
 export default function Register() {
+  const colorScheme = useColorScheme();
+  const colors = Colors[colorScheme ?? 'light'];
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -18,18 +21,18 @@ export default function Register() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Registro</Text>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.title, { color: colors.text }]}>Registro</Text>
       
       <TextInput
-        style={styles.input}
+        style={[styles.input, { backgroundColor: colors.input, color: colors.text }]}
         placeholder="Nombre completo"
         value={nombre}
         onChangeText={setNombre}
       />
       
       <TextInput
-        style={styles.input}
+        style={[styles.input, { backgroundColor: colors.input, color: colors.text }]}
         placeholder="Email"
         value={email}
         onChangeText={setEmail}
@@ -38,7 +41,7 @@ export default function Register() {
       />
       
       <TextInput
-        style={styles.input}
+        style={[styles.input, { backgroundColor: colors.input, color: colors.text }]}
         placeholder="Contraseña"
         value={password}
         onChangeText={setPassword}
@@ -46,19 +49,19 @@ export default function Register() {
       />
       
       <TextInput
-        style={styles.input}
+        style={[styles.input, { backgroundColor: colors.input, color: colors.text }]}
         placeholder="Confirmar contraseña"
         value={confirmPassword}
         onChangeText={setConfirmPassword}
         secureTextEntry
       />
       
-      <TouchableOpacity style={styles.button} onPress={handleRegister}>
+      <TouchableOpacity style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleRegister}>
         <Text style={styles.buttonText}>Crear cuenta</Text>
       </TouchableOpacity>
       
       <TouchableOpacity style={styles.linkButton} onPress={() => router.push('/login')}>
-        <Text style={styles.linkText}>¿Ya tienes cuenta? Inicia sesión</Text>
+        <Text style={[styles.linkText, { color: colors.primary }]}>¿Ya tienes cuenta? Inicia sesión</Text>
       </TouchableOpacity>
     </View>
   );
@@ -99,9 +102,10 @@ const styles = StyleSheet.create({
   linkButton: {
     alignItems: 'center',
     marginTop: 20,
+    color: '#ab5296ff'
   },
   linkText: {
-    color: '#007BFF',
+    color: '#ab5296ff',
     fontSize: 16,
   },
 });

@@ -20,6 +20,8 @@ export default function TabLayout() {
           title: 'Perfil',
         }}
       />
+      <Tabs.Screen name="vistaproductos" options={{ title: 'Productos' }} />
+      <Tabs.Screen name="carrito" options={{ title: 'Carrito' }} />
     </Tabs>
   );
 }

@@ -1,8 +1,12 @@
-import { View, Alert, Text, TextInput, TouchableOpacity, StyleSheet, useColorScheme } from 'react-native';
+import { View, Alert, Text, TextInput, TouchableOpacity, StyleSheet, useColorScheme, } from 'react-native';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
+import { Colors } from '../constants/Colors';
 
 export default function LoginScreen() {
+    const colorScheme = useColorScheme();
+    const colors = Colors[colorScheme ?? 'light'];
+    console.log("Tema actual:", colorScheme);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const router = useRouter();
@@ -16,25 +20,25 @@ export default function LoginScreen() {
             `Has iniciado sesión con éxito\n\nEmail: ${email}\nContraseña: ${password}`,
             [
                 { text: "Cancelar" },
-                { text: "OK", onPress: () => console.log("OK Presionado") }
+                { text: "OK",  onPress: () => router.push('/vistaproductos') }
             ]
         )
 
     };
 
     return (
-        <View style={styles.container}>
-            <Text style={styles.title}>Iniciar Sesión</Text>
+        <View style={[styles.container, { backgroundColor: colors.background }]}>
+            <Text style={[styles.title, { color: colors.text }]}>Iniciar Sesión</Text>
 
             <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: colors.input, color: colors.text }]}
                 placeholder="Email"
                 value={email}
                 onChangeText={setEmail}
             />
 
             <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: colors.input, color: colors.text }]}
                 placeholder="Contraseña"
                 value={password}
                 onChangeText={setPassword}
@@ -57,7 +61,6 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         padding: 20,
-        backgroundColor: '#f5f5f5',
     },
     title: {
         fontSize: 32,
@@ -73,7 +76,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
     },
     button: {
-        backgroundColor: '#007BFF',
+        backgroundColor: '#572b4dff',
         padding: 15,
         borderRadius: 8,
         alignItems: 'center',
